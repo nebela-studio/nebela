@@ -200,8 +200,10 @@ const EN={"odisea":"The Odyssey","invitacion":"The Invite","gran-debut":"The Deb
 "el-drama":"The Drama","tender":"Tender Loving Care","duna-3":"Dune: Part Three","minotauro":"Minotaur",
 "spiderman":"Spider-Man: Brand New Day","verlo-todo":"You Can See Everything","heumann":"Being Heumann",
 "cumbres":"Wuthering Heights","exterminio":"28 Years Later: The Bone Temple","letras-robadas":"Power Ballad",
-"afinador":"The Tuner","cliff-booth":"The Adventures of Cliff Booth","hoppers":"Hoppers",
+"afinador":"Tuner","cliff-booth":"The Further Mis-Adventures of Cliff Booth","hoppers":"Hoppers",
 "ovejas":"The Sheep Detectives"};
+// título en inglés que va en el paréntesis antes del español, para las que no son en inglés
+const ALT={"amor-posible":"Possible Love","de-repente":"All of a Sudden"};
 // nominaciones a los Critics Choice (entrega: domingo 3/1/2027)
 const CCN={"odisea":19,"bola-negra":11,"duna-3":11,"fin-del-mundo":9,"caballo-salvaje":7,"invitacion":6,
 "verlo-todo":5,"gran-debut":5,"yo-soy-rocky":4,"club-kid":4,"behemoth":4,"wildwood":4,"godzilla":4,
@@ -231,7 +233,7 @@ const films=F.map(([id,t,gg,cc,w])=>{
     next=next&&next<dt?next:dt;return{cls:"soon",tag:short(d),txt:"Estreno en "+what.toLowerCase().replace("cine imax","cine IMAX")};
   });
   const firstDate=w.map(x=>pd(x[2])).filter(Boolean).sort((a,b)=>a-b)[0]||null;
-  const en=EN[id]||t,es=en.toLowerCase()===t.toLowerCase()?"":t;
+  const en=EN[id]||t,es=ALT[id]?ALT[id]+" - "+t:en.toLowerCase()===t.toLowerCase()?"":t;
   return{id,t:en,es,gg,cc:CCN[id]||0,rows,st:now?"now":next?"soon":"nd",firstDate};
 });
 
