@@ -6,7 +6,7 @@
 <title>Temporada de premios 2027</title>
 <meta name="claude:search" content="Lista de las películas nominadas a los Globos de Oro y a los Critics Choice de la temporada 2027, con dónde verlas o cuándo se estrenan. Cada película se marca como vista o pendiente y se puede filtrar por premio, disponibilidad o buscar por título. Se ve como una tira de película roja con fotogramas que se van llenando de dorado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: entusiasta de cine, práctico, ordenado como una cartelera
    IDEA: la tira de película de la temporada: un fotograma por nominada, se pinta al verla
@@ -20,9 +20,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header{background:linear-gradient(180deg,var(--red),var(--red2));color:#fff}
-h1{font:800 clamp(34px,6vw,52px)/1.05 "Big Shoulders Display",Impact,sans-serif;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font:800 clamp(32px,5.4vw,50px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .sub{margin:8px 0 0;color:#f3d9dc;max-width:62ch}
-.tag{margin:6px 0 0;font:700 clamp(22px,3.2vw,30px)/1.1 "Big Shoulders Display",Impact,sans-serif;color:var(--gold);letter-spacing:.01em}
+.tag{margin:6px 0 0;font:800 clamp(21px,3vw,28px)/1.1 Fraunces,Georgia,serif;color:var(--gold)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .logo{width:clamp(84px,14vw,150px);height:auto;flex:none;filter:drop-shadow(0 6px 14px #0007)}
 .top{margin-top:20px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
@@ -59,6 +59,7 @@ main{padding-top:20px}
 .aw .gg{color:var(--gold-ink)}
 .aw .cc{color:#8cc8ff;background:#14263a}
 .count .ccn b{color:#8cc8ff}
+.count .mine b{color:#fff}
 .wh{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
 .wh li{display:flex;gap:8px;align-items:baseline}
 .wh i{font-style:normal;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;white-space:nowrap;flex:none}
@@ -92,8 +93,8 @@ footer{color:var(--mute);font-size:13px}
   </div>
   <div class="top">
     <div class="count">
-      <div><b id="nSeen">0</b><span id="nOf">vistas de 51</span></div>
-      <div><b id="nNow">0</b><span>pendientes para ver ya</span></div>
+      <div class="mine"><b id="nSeen">0</b><span id="nOf">vistas de 51</span></div>
+      <div class="mine"><b id="nNow">0</b><span>pendientes para ver ya</span></div>
       <div class="ccn"><b id="nDaysCC">–</b><span id="dLblCC">días para los Critics Choice (3/1)</span></div>
       <div><b id="nDays">–</b><span id="dLbl">días para los Globos de Oro (10/1)</span></div>
     </div>
