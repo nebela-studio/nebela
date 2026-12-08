@@ -164,7 +164,7 @@ const F=[
 ["tender","Tender loving care",1,0,[["n","Sin fecha en Argentina. EE. UU.: cines desde el 4/12"]]],
 ["duna-3","Duna: Parte 3",1,0,[["c","Cine","17/12/26"]]],
 ["coyote-acme","Coyote vs. Acme",1,0,[["a","Flow"]]],
-["iron-boy","Iron boy",1,0,[["n","Sin fecha en Argentina. España: cines desde el 20/11"]]],
+["iron-boy","Iron Boy",1,0,[["n","Sin fecha en Argentina. España: cines desde el 20/11"]]],
 ["ray-gunn","Ray Gunn",1,0,[["s","Netflix","18/12/26"]]],
 ["tangles","Tangles",1,0,[["n","Sin fecha en Argentina. EE. UU.: cines desde el 15/1/27"]]],
 ["minotauro","Minotauro",1,0,[["c","Cine","19/11/26"],["d","MUBI"]]],
@@ -186,16 +186,17 @@ const F=[
 ["hoppers","Hoppers: Operación castor",0,1,[["s","Disney+"]]],
 ["ovejas","Las ovejas detectives",0,1,[["s","Prime Video"]]]
 ];
-// títulos en inglés (internacionales para las que no son en inglés); el español va abajo, más chico
-const EN={"odisea":"The Odyssey","bola-negra":"The Black Ball","invitacion":"The Invite","gran-debut":"The Debut",
-"de-repente":"All of a Sudden","caballo-salvaje":"Wild Horse Nine","amor-posible":"Possible Love","obsesion":"Obsession",
+// títulos en el idioma original; el español va abajo, más chico. Sin entrada = el título ya es el original (p. ej., La bola negra)
+const EN={"odisea":"The Odyssey","invitacion":"The Invite","gran-debut":"The Debut",
+"de-repente":"Soudain","caballo-salvaje":"Wild Horse Nine","amor-posible":"가능한 사랑","obsesion":"Obsession",
+"godzilla":"ゴジラ-0.0","iron-boy":"Le Corset","furious":"Huo zhe yan",
 "fin-del-mundo":"Project Hail Mary","behemoth":"Behemoth!","yo-soy-rocky":"I Play Rocky","wildwood":"Wildwood",
 "tierra-padre":"Fatherland","club-kid":"Club Kid","pickpocket":"The Only Living Pickpocket in New York",
 "revelacion":"Disclosure Day","gentle-monster":"Gentle Monster","wicker":"Wicker","miasma":"Teenage Sex and Death at Camp Miasma",
-"el-drama":"The Drama","tender":"Tender Loving Care","duna-3":"Dune: Part Three","iron-boy":"Iron Boy","minotauro":"Minotaur",
+"el-drama":"The Drama","tender":"Tender Loving Care","duna-3":"Dune: Part Three","minotauro":"Minotaur",
 "spiderman":"Spider-Man: Brand New Day","verlo-todo":"You Can See Everything","heumann":"Being Heumann",
 "cumbres":"Wuthering Heights","exterminio":"28 Years Later: The Bone Temple","letras-robadas":"Power Ballad",
-"afinador":"The Tuner","furious":"The Furious","cliff-booth":"The Adventures of Cliff Booth","hoppers":"Hoppers",
+"afinador":"The Tuner","cliff-booth":"The Adventures of Cliff Booth","hoppers":"Hoppers",
 "ovejas":"The Sheep Detectives"};
 const KEY="premios2027-vistas";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
