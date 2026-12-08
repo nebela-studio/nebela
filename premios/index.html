@@ -26,7 +26,8 @@ h1{font:800 clamp(34px,6vw,52px)/1.05 "Big Shoulders Display",Impact,sans-serif;
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .logo{width:clamp(84px,14vw,150px);height:auto;flex:none;filter:drop-shadow(0 6px 14px #0007)}
 .top{margin-top:20px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
-.count{display:flex;gap:28px;flex-wrap:wrap}
+.count{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px clamp(16px,3vw,36px)}
+.count span{display:block;max-width:16ch}
 .count div{line-height:1.1}.count b{display:block;font:800 clamp(40px,7vw,64px)/1 "Big Shoulders Display",sans-serif;color:var(--gold)}
 .count span{font-size:14px;color:#f3d9dc}
 .strip{margin-top:26px;background:#140507;border-radius:6px;padding:14px 10px;position:relative;box-shadow:0 10px 30px #0006}
@@ -56,6 +57,8 @@ main{padding-top:20px}
 .aw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .aw span{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink)}
 .aw .gg{color:var(--gold-ink)}
+.aw .cc{color:#8cc8ff;background:#14263a}
+.count .ccn b{color:#8cc8ff}
 .wh{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
 .wh li{display:flex;gap:8px;align-items:baseline}
 .wh i{font-style:normal;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;white-space:nowrap;flex:none}
@@ -73,7 +76,7 @@ footer{color:var(--mute);font-size:13px}
 @media (prefers-reduced-motion:reduce){.fr{transition:none}}
 @media(max-width:600px){.tools{position:static}.tools .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   #q,.seg{grid-column:1/-1}.seg button{flex:1;padding:0 8px}#sort{grid-column:1/-1}
-  .count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}.count span{font-size:12px;display:block}
+  .count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.count span{font-size:12px;display:block}
   .frames{grid-template-columns:repeat(auto-fill,minmax(15px,1fr));gap:4px}.strip{margin-top:18px}}
 </style>
 </head>
@@ -91,7 +94,8 @@ footer{color:var(--mute);font-size:13px}
     <div class="count">
       <div><b id="nSeen">0</b><span id="nOf">vistas de 51</span></div>
       <div><b id="nNow">0</b><span>pendientes para ver ya</span></div>
-      <div><b id="nDays">–</b><span id="dLbl">días para los Globos de Oro</span></div>
+      <div class="ccn"><b id="nDaysCC">–</b><span id="dLblCC">días para los Critics Choice (3/1)</span></div>
+      <div><b id="nDays">–</b><span id="dLbl">días para los Globos de Oro (10/1)</span></div>
     </div>
   </div>
   <div class="strip" aria-label="Tira de películas: un cuadro por nominada"><div class="frames" id="frames"></div></div>
@@ -126,7 +130,7 @@ footer{color:var(--mute);font-size:13px}
   <div class="list" id="list"></div>
   <p class="empty" id="empty" hidden>No hay películas con estos filtros.</p>
 </div></main>
-<footer class="band" style="padding-top:0"><div class="wrap">Fechas de estreno y plataformas para Argentina, según la lista cargada el 8/12/2026; las que no tenían dato se completaron con una búsqueda en la web ese mismo día. Lo marcado «Afuera» es de otros países y todavía no está confirmado para Argentina. Globos de Oro: domingo 10/1/2027.</div></footer>
+<footer class="band" style="padding-top:0"><div class="wrap">Fechas de estreno y plataformas para Argentina, según la lista cargada el 8/12/2026; las que no tenían dato se completaron con una búsqueda en la web ese mismo día. Lo marcado «Afuera» es de otros países y todavía no está confirmado para Argentina. Critics Choice: domingo 3/1/2027. Globos de Oro: domingo 10/1/2027.</div></footer>
 
 <script>
 {
@@ -198,6 +202,14 @@ const EN={"odisea":"The Odyssey","invitacion":"The Invite","gran-debut":"The Deb
 "cumbres":"Wuthering Heights","exterminio":"28 Years Later: The Bone Temple","letras-robadas":"Power Ballad",
 "afinador":"The Tuner","cliff-booth":"The Adventures of Cliff Booth","hoppers":"Hoppers",
 "ovejas":"The Sheep Detectives"};
+// nominaciones a los Critics Choice (entrega: domingo 3/1/2027)
+const CCN={"odisea":19,"bola-negra":11,"duna-3":11,"fin-del-mundo":9,"caballo-salvaje":7,"invitacion":6,
+"verlo-todo":5,"gran-debut":5,"yo-soy-rocky":4,"club-kid":4,"behemoth":4,"wildwood":4,"godzilla":4,
+"amor-posible":3,"obsesion":3,"de-repente":3,"digger":3,"coyote-acme":3,
+"elsinore":2,"artificial":2,"mouse":2,"michael":2,"fjord":2,"wicker":2,"toy-story-5":2,
+"pickpocket":1,"revelacion":1,"rose":1,"josephine":1,"heumann":1,"backrooms":1,"boosters":1,"cumbres":1,
+"exterminio":1,"letras-robadas":1,"afinador":1,"furious":1,"cliff-booth":1,"spiderman":1,"hoppers":1,
+"ray-gunn":1,"tangles":1,"tierra-padre":1,"minotauro":1,"ovejas":1};
 const KEY="premios2027-vistas";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=s=>{if(!s)return null;const[d,m,y]=s.split("/").map(Number);return new Date(2000+y,m-1,d)};
@@ -220,7 +232,7 @@ const films=F.map(([id,t,gg,cc,w])=>{
   });
   const firstDate=w.map(x=>pd(x[2])).filter(Boolean).sort((a,b)=>a-b)[0]||null;
   const en=EN[id]||t,es=en.toLowerCase()===t.toLowerCase()?"":t;
-  return{id,t:en,es,gg,cc,rows,st:now?"now":next?"soon":"nd",firstDate};
+  return{id,t:en,es,gg,cc:CCN[id]||0,rows,st:now?"now":next?"soon":"nd",firstDate};
 });
 
 let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
@@ -247,7 +259,7 @@ function render(){
   else L.sort((a,b)=>b.gg-a.gg||b.cc-a.cc);
   $("list").innerHTML=L.map(f=>{
     const s=isSeen(f.id);
-    const aws=(f.gg?`<span class="gg">Globos de Oro · ${f.gg} ${f.gg>1?"nominaciones":"nominación"}</span>`:"")+(f.cc?`<span>Critics Choice</span>`:"");
+    const aws=(f.gg?`<span class="gg">Globos de Oro · ${f.gg} ${f.gg>1?"nominaciones":"nominación"}</span>`:"")+(f.cc?`<span class="cc">Critics Choice · ${f.cc} ${f.cc>1?"nominaciones":"nominación"}</span>`:"");
     const wh=f.rows.length?`<ul class="wh">${f.rows.map(r=>`<li><i class="${r.cls}">${esc(r.tag)}</i><span>${esc(r.txt)}</span></li>`).join("")}</ul>`:`<p class="nd" style="margin:0">Sin dato de dónde verla</p>`;
     return `<article class="tk${s?" seen":""}"><div class="bd"><h2>${esc(f.t)}</h2>${f.es?`<p class="es">(${esc(f.es)})</p>`:""}<div class="aw">${aws}</div>${wh}</div>
 <button class="chk" data-id="${f.id}" aria-pressed="${s}" aria-label="${s?"Vista":"Marcar como vista"}: ${esc(f.t)}"><svg viewBox="0 0 34 34"><rect class="bx" x="3" y="3" width="28" height="28" rx="6"/><path class="ck" d="M10 17.5l5 5 9-11"/></svg>${s?"Vista":"Vi"}</button></article>`;
@@ -273,8 +285,10 @@ document.addEventListener("click",e=>{
 ["q","where","aw","sort"].forEach(id=>$(id).addEventListener("input",render));
 
 // cuenta regresiva
-const gala=new Date(2027,0,10),days=Math.round((gala-today)/864e5);
-if(days>0){$("nDays").textContent=days}else if(days===0){$("nDays").textContent="Hoy";$("dLbl").textContent="son los Globos de Oro"}else{$("nDays").textContent="✓";$("dLbl").textContent="Globos de Oro entregados"}
+const countdown=(d,num,lbl,name,entregados)=>{const days=Math.round((d-today)/864e5);
+  if(days>0){$(num).textContent=days}else if(days===0){$(num).textContent="Hoy";$(lbl).textContent="son los "+name}else{$(num).textContent="✓";$(lbl).textContent=entregados}};
+countdown(new Date(2027,0,3),"nDaysCC","dLblCC","Critics Choice","Critics Choice entregados");
+countdown(new Date(2027,0,10),"nDays","dLbl","Globos de Oro","Globos de Oro entregados");
 
 render();
 
