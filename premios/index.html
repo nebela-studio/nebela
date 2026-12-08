@@ -52,6 +52,7 @@ main{padding-top:20px}
 .tk .bd{padding:14px 16px}
 .tk h2{font:700 18px/1.25 Inter,sans-serif;margin:0 0 6px;text-wrap:balance}
 .tk.seen h2{color:var(--mute)}
+.tk .es{margin:-3px 0 8px;font-size:14px;line-height:1.3;color:var(--mute)}
 .aw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .aw span{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink)}
 .aw .gg{color:var(--gold-ink)}
@@ -137,7 +138,7 @@ const F=[
 ["bola-negra","La bola negra",7,0,[["c","Cine","14/1/27"],["d","Netflix"]]],
 ["invitacion","La invitación",7,0,[["e","Cine","6/8/26"],["n","HBO Max en EE. UU. desde el 23/10; sin fecha confirmada acá"]]],
 ["gran-debut","El gran debut",6,0,[["c","Cine","21/1/27"]]],
-["de-repente","De repente (All of a sudden)",5,0,[["n","Sin fecha en Argentina. Brasil: cines desde el 26/11; España: 19/2/27"]]],
+["de-repente","De repente",5,0,[["n","Sin fecha en Argentina. Brasil: cines desde el 26/11; España: 19/2/27"]]],
 ["caballo-salvaje","Caballo salvaje nueve",5,0,[["c","Cine","12/11/26"]]],
 ["fjord","Fjord",4,0,[["c","Cine","4/2/27"]]],
 ["amor-posible","Un amor posible",4,0,[["s","Netflix"]]],
@@ -157,7 +158,7 @@ const F=[
 ["revelacion","El día de la revelación",1,0,[["e","Cine","11/6/26"],["n","Peacock en EE. UU.; sin plataforma confirmada acá"]]],
 ["rose","Rose",1,0,[["c","Cine","21/1/27"],["d","MUBI"]]],
 ["gentle-monster","Gentle monster",1,0,[["d","Netflix"]]],
-["wicker","El hombre de mis fantasías (Wicker)",1,0,[["c","Cine","7/1/27"]]],
+["wicker","El hombre de mis fantasías",1,0,[["c","Cine","7/1/27"]]],
 ["miasma","Adolescencia, sexo y muerte en Campamento Miasma",1,0,[["s","MUBI"]]],
 ["el-drama","El drama",1,0,[["s","Prime Video"]]],
 ["tender","Tender loving care",1,0,[["n","Sin fecha en Argentina. EE. UU.: cines desde el 4/12"]]],
@@ -180,11 +181,22 @@ const F=[
 ["exterminio","Exterminio: El templo de huesos",0,1,[["s","HBO Max"]]],
 ["letras-robadas","Letras robadas",0,1,[["s","Prime Video"]]],
 ["afinador","El afinador",0,1,[["a","Prime Video"]]],
-["furious","The Furious (Huo zhe yan)",0,1,[["n","Alquiler digital en EE. UU. y otros países; sin plataforma confirmada acá"]]],
+["furious","The Furious",0,1,[["n","Alquiler digital en EE. UU. y otros países; sin plataforma confirmada acá"]]],
 ["cliff-booth","Las nuevas desventuras de Cliff Booth",0,1,[["c","Cine IMAX","26/11/26"],["s","Netflix","23/12/26"]]],
 ["hoppers","Hoppers: Operación castor",0,1,[["s","Disney+"]]],
 ["ovejas","Las ovejas detectives",0,1,[["s","Prime Video"]]]
 ];
+// títulos en inglés (internacionales para las que no son en inglés); el español va abajo, más chico
+const EN={"odisea":"The Odyssey","bola-negra":"The Black Ball","invitacion":"The Invite","gran-debut":"The Debut",
+"de-repente":"All of a Sudden","caballo-salvaje":"Wild Horse Nine","amor-posible":"Possible Love","obsesion":"Obsession",
+"fin-del-mundo":"Project Hail Mary","behemoth":"Behemoth!","yo-soy-rocky":"I Play Rocky","wildwood":"Wildwood",
+"tierra-padre":"Fatherland","club-kid":"Club Kid","pickpocket":"The Only Living Pickpocket in New York",
+"revelacion":"Disclosure Day","gentle-monster":"Gentle Monster","wicker":"Wicker","miasma":"Teenage Sex and Death at Camp Miasma",
+"el-drama":"The Drama","tender":"Tender Loving Care","duna-3":"Dune: Part Three","iron-boy":"Iron Boy","minotauro":"Minotaur",
+"spiderman":"Spider-Man: Brand New Day","verlo-todo":"You Can See Everything","heumann":"Being Heumann",
+"cumbres":"Wuthering Heights","exterminio":"28 Years Later: The Bone Temple","letras-robadas":"Power Ballad",
+"afinador":"The Tuner","furious":"The Furious","cliff-booth":"The Adventures of Cliff Booth","hoppers":"Hoppers",
+"ovejas":"The Sheep Detectives"};
 const KEY="premios2027-vistas";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=s=>{if(!s)return null;const[d,m,y]=s.split("/").map(Number);return new Date(2000+y,m-1,d)};
@@ -206,7 +218,8 @@ const films=F.map(([id,t,gg,cc,w])=>{
     next=next&&next<dt?next:dt;return{cls:"soon",tag:short(d),txt:"Estreno en "+what.toLowerCase().replace("cine imax","cine IMAX")};
   });
   const firstDate=w.map(x=>pd(x[2])).filter(Boolean).sort((a,b)=>a-b)[0]||null;
-  return{id,t,gg,cc,rows,st:now?"now":next?"soon":"nd",firstDate};
+  const en=EN[id]||t,es=en.toLowerCase()===t.toLowerCase()?"":t;
+  return{id,t:en,es,gg,cc,rows,st:now?"now":next?"soon":"nd",firstDate};
 });
 
 let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
@@ -224,7 +237,7 @@ function render(){
     if(filt==="todo"&&isSeen(f.id))return false;
     if(wh!=="all"&&f.st!==wh)return false;
     if(aw==="gg"&&!f.gg)return false;if(aw==="cc"&&!f.cc)return false;
-    if(q&&!f.t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q))return false;
+    if(q&&!(f.t+" "+f.es).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q))return false;
     return true;
   });
   const coll=new Intl.Collator("es");
@@ -235,7 +248,7 @@ function render(){
     const s=isSeen(f.id);
     const aws=(f.gg?`<span class="gg">Globos de Oro · ${f.gg} ${f.gg>1?"nominaciones":"nominación"}</span>`:"")+(f.cc?`<span>Critics Choice</span>`:"");
     const wh=f.rows.length?`<ul class="wh">${f.rows.map(r=>`<li><i class="${r.cls}">${esc(r.tag)}</i><span>${esc(r.txt)}</span></li>`).join("")}</ul>`:`<p class="nd" style="margin:0">Sin dato de dónde verla</p>`;
-    return `<article class="tk${s?" seen":""}"><div class="bd"><h2>${esc(f.t)}</h2><div class="aw">${aws}</div>${wh}</div>
+    return `<article class="tk${s?" seen":""}"><div class="bd"><h2>${esc(f.t)}</h2>${f.es?`<p class="es">(${esc(f.es)})</p>`:""}<div class="aw">${aws}</div>${wh}</div>
 <button class="chk" data-id="${f.id}" aria-pressed="${s}" aria-label="${s?"Vista":"Marcar como vista"}: ${esc(f.t)}"><svg viewBox="0 0 34 34"><rect class="bx" x="3" y="3" width="28" height="28" rx="6"/><path class="ck" d="M10 17.5l5 5 9-11"/></svg>${s?"Vista":"Vi"}</button></article>`;
   }).join("");
   $("empty").hidden=L.length>0;
