@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporada de premios 2027</title>
+<meta name="claude:search" content="Lista de las películas nominadas a los Globos de Oro y a los Critics Choice de la temporada 2027, con dónde verlas o cuándo se estrenan. Cada película se marca como vista o pendiente y se puede filtrar por premio, disponibilidad o buscar por título. Se ve como una tira de película roja con fotogramas que se van llenando de dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: entusiasta de cine, práctico, ordenado como una cartelera
+   IDEA: la tira de película de la temporada: un fotograma por nominada, se pinta al verla
+   PICTURE: tira de 51 fotogramas con perforaciones sobre telón rojo, número grande de vistas
+   COLOUR and TYPE: rojo telón #8c1022, dorado #e8b84a, blanco; Big Shoulders Display + Inter
+   LAYOUT: banda roja con título, cuenta regresiva y tira; debajo filtros y lista de entradas */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3f3,#120a0c);--card:light-dark(#fff,#21141a);--ink:light-dark(#1d1315,#f4ecec);--mute:light-dark(#6e5b5e,#b9a6a9);--line:light-dark(#e7dbdc,#3a262c);--red:#8c1022;--red2:#6c0b19;--gold:#e8b84a;--gold-ink:light-dark(#8a6410,#e8b84a);--chip:light-dark(#f3eaea,#2d1b21)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:linear-gradient(180deg,var(--red),var(--red2));color:#fff}
+h1{font:800 clamp(34px,6vw,52px)/1.05 "Big Shoulders Display",Impact,sans-serif;margin:0;text-wrap:balance;letter-spacing:.01em}
+.sub{margin:8px 0 0;color:#f3d9dc;max-width:62ch}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.count{display:flex;gap:28px;flex-wrap:wrap}
+.count div{line-height:1.1}.count b{display:block;font:800 clamp(40px,7vw,64px)/1 "Big Shoulders Display",sans-serif;color:var(--gold)}
+.count span{font-size:14px;color:#f3d9dc}
+.strip{margin-top:26px;background:#140507;border-radius:6px;padding:14px 10px;position:relative;box-shadow:0 10px 30px #0006}
+.strip::before,.strip::after{content:"";position:absolute;left:10px;right:10px;height:6px;background:repeating-linear-gradient(90deg,#f7f3f3 0 8px,transparent 8px 18px);opacity:.55;border-radius:2px}
+.strip::before{top:4px}.strip::after{bottom:4px}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:5px}
+.fr{aspect-ratio:3/4;border-radius:2px;background:#3a1a20;border:0;padding:0;cursor:pointer;transition:background .25s}
+.fr.on{background:linear-gradient(160deg,#ffd77a,var(--gold) 55%,#b8862a)}
+.fr:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sync{margin:12px 0 0;font-size:13px;color:#f3d9dc}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+input[type=search],select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px}
+input[type=search]{flex:1 1 220px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{padding-top:20px}
+.info{color:var(--mute);font-size:14px;margin:0 0 14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.tk{display:grid;grid-template-columns:1fr 64px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tk .bd{padding:14px 16px}
+.tk h2{font:700 18px/1.25 Inter,sans-serif;margin:0 0 6px;text-wrap:balance}
+.tk.seen h2{color:var(--mute)}
+.aw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.aw span{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.aw .gg{color:var(--gold-ink)}
+.wh{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.wh li{display:flex;gap:8px;align-items:baseline}
+.wh i{font-style:normal;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;white-space:nowrap;flex:none}
+.now{background:#1f7a4a;color:#fff}.soon{background:var(--gold);color:#3a2600}.later{background:var(--chip);color:var(--mute)}
+.nd{color:var(--mute);font-size:14px}
+.chk{border:0;border-left:2px dashed var(--line);background:none;cursor:pointer;display:grid;place-items:center;gap:2px;color:var(--mute);font:600 12px Inter,sans-serif;padding:0}
+.chk svg{width:34px;height:34px}
+.chk .bx{fill:none;stroke:currentColor;stroke-width:2}
+.chk .ck{fill:none;stroke:#3a2600;stroke-width:3;opacity:0}
+.tk.seen .chk{color:var(--gold-ink)}
+.tk.seen .chk .bx{fill:var(--gold);stroke:var(--gold)}
+.tk.seen .chk .ck{opacity:1}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+footer{color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){.fr{transition:none}}
+@media(max-width:600px){.tools{position:static}.tools .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #q,.seg{grid-column:1/-1}.seg button{flex:1;padding:0 8px}#sort{grid-column:1/-1}
+  .count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}.count span{font-size:12px;display:block}
+  .frames{grid-template-columns:repeat(auto-fill,minmax(15px,1fr));gap:4px}.strip{margin-top:18px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Temporada de premios 2027</h1>
+      <p class="sub">Las nominadas a los Globos de Oro y a los Critics Choice, con dónde verlas o cuándo se estrenan.</p>
+    </div>
+    <div class="count">
+      <div><b id="nSeen">0</b><span id="nOf">vistas de 51</span></div>
+      <div><b id="nNow">0</b><span>pendientes para ver ya</span></div>
+      <div><b id="nDays">–</b><span id="dLbl">días para los Globos de Oro</span></div>
+    </div>
+  </div>
+  <div class="strip" aria-label="Tira de películas: un cuadro por nominada"><div class="frames" id="frames"></div></div>
+  <p class="sync" id="sync">Tus marcas se guardan en este dispositivo.</p>
+</div></header>
+
+<div class="tools"><div class="wrap">
+  <input type="search" id="q" placeholder="Buscar película" aria-label="Buscar película">
+  <div class="seg" role="group" aria-label="Mostrar">
+    <button data-f="all" aria-pressed="true">Todas</button><button data-f="todo" aria-pressed="false">Pendientes</button><button data-f="seen" aria-pressed="false">Vistas</button>
+  </div>
+  <select id="where" aria-label="Disponibilidad">
+    <option value="all">Dónde: todas</option>
+    <option value="now">Ya disponibles</option>
+    <option value="soon">Próximos estrenos</option>
+    <option value="nd">Sin fecha acá</option>
+  </select>
+  <select id="aw" aria-label="Premio">
+    <option value="all">Los dos premios</option>
+    <option value="gg">Globos de Oro</option>
+    <option value="cc">Critics Choice</option>
+  </select>
+  <select id="sort" aria-label="Orden">
+    <option value="nom">Más nominaciones primero</option>
+    <option value="date">Por fecha de estreno</option>
+    <option value="az">Alfabético</option>
+  </select>
+</div></div>
+
+<main class="band" style="padding-top:20px"><div class="wrap">
+  <p class="info" id="info"></p>
+  <div class="list" id="list"></div>
+  <p class="empty" id="empty" hidden>No hay películas con estos filtros.</p>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap">Fechas de estreno y plataformas para Argentina, según la lista cargada el 8/12/2026; las que no tenían dato se completaron con una búsqueda en la web ese mismo día. Lo marcado «Afuera» es de otros países y todavía no está confirmado para Argentina. Globos de Oro: domingo 10/1/2027.</div></footer>
+
+<script>
+{
+// [id, título, nominaciones GG (0 = no), Critics Choice (1/0), dónde: [tipo, plataforma, fecha d/m/aa]]
+// tipos: c cine, r re-estreno en cine, s streaming, a alquiler, d después en, e ya estrenada en cines (fecha opcional),
+// n dato de otro país (no cuenta como disponible en Argentina). Datos de "n" y "e" buscados en la web el 8/12/2026.
+const F=[
+["odisea","La odisea",9,0,[["e","Cine"],["a","Apple TV, Prime Video y otras tiendas digitales, desde el 17/11"]]],
+["bola-negra","La bola negra",7,0,[["c","Cine","14/1/27"],["d","Netflix"]]],
+["invitacion","La invitación",7,0,[["e","Cine","6/8/26"],["n","HBO Max en EE. UU. desde el 23/10; sin fecha confirmada acá"]]],
+["gran-debut","El gran debut",6,0,[["c","Cine","21/1/27"]]],
+["de-repente","De repente (All of a sudden)",5,0,[["n","Sin fecha en Argentina. Brasil: cines desde el 26/11; España: 19/2/27"]]],
+["caballo-salvaje","Caballo salvaje nueve",5,0,[["c","Cine","12/11/26"]]],
+["fjord","Fjord",4,0,[["c","Cine","4/2/27"]]],
+["amor-posible","Un amor posible",4,0,[["s","Netflix"]]],
+["obsesion","Obsesión",3,0,[["e","Cine","14/5/26"],["n","Alquiler digital y Peacock en EE. UU.; sin plataforma confirmada acá"]]],
+["fin-del-mundo","Proyecto Fin del mundo",3,0,[["s","Prime Video"]]],
+["behemoth","¡Behemoth! Una vida en piezas",3,0,[["c","Cine","3/12/26"]]],
+["artificial","Artificial",3,0,[["c","Cine","4/2/27"]]],
+["toy-story-5","Toy Story 5",3,0,[["s","Disney+"]]],
+["yo-soy-rocky","Yo soy Rocky",2,0,[["c","Cine","19/11/26"]]],
+["digger","Digger",2,0,[["e","Cine","1/10/26"],["n","Streaming sin anunciar; se especula con HBO Max"]]],
+["wildwood","Wildwood: El bosque salvaje",2,0,[["c","Cine","29/10/26"]]],
+["tierra-padre","Tierra de mi padre",2,1,[["c","Cine","29/10/26"],["d","MUBI"]]],
+["club-kid","Club kid",1,0,[["n","Sin fecha en Argentina. EE. UU.: cines desde el 6/11"]]],
+["primetime","Primetime",1,0,[["n","Sin fecha en Argentina. EE. UU.: cines desde el 25/9"]]],
+["elsinore","Elsinore",1,0,[["c","Cine","14/1/27"]]],
+["pickpocket","The only living pickpocket in New York",1,0,[["n","Sin fecha en Argentina. EE. UU.: cines desde fines de octubre"]]],
+["revelacion","El día de la revelación",1,0,[["e","Cine","11/6/26"],["n","Peacock en EE. UU.; sin plataforma confirmada acá"]]],
+["rose","Rose",1,0,[["c","Cine","21/1/27"],["d","MUBI"]]],
+["gentle-monster","Gentle monster",1,0,[["d","Netflix"]]],
+["wicker","El hombre de mis fantasías (Wicker)",1,0,[["c","Cine","7/1/27"]]],
+["miasma","Adolescencia, sexo y muerte en Campamento Miasma",1,0,[["s","MUBI"]]],
+["el-drama","El drama",1,0,[["s","Prime Video"]]],
+["tender","Tender loving care",1,0,[["n","Sin fecha en Argentina. EE. UU.: cines desde el 4/12"]]],
+["duna-3","Duna: Parte 3",1,0,[["c","Cine","17/12/26"]]],
+["coyote-acme","Coyote vs. Acme",1,0,[["a","Flow"]]],
+["iron-boy","Iron boy",1,0,[["n","Sin fecha en Argentina. España: cines desde el 20/11"]]],
+["ray-gunn","Ray Gunn",1,0,[["s","Netflix","18/12/26"]]],
+["tangles","Tangles",1,0,[["n","Sin fecha en Argentina. EE. UU.: cines desde el 15/1/27"]]],
+["minotauro","Minotauro",1,0,[["c","Cine","19/11/26"],["d","MUBI"]]],
+["backrooms","Backrooms",1,0,[["s","Disney+"]]],
+["godzilla","Godzilla Minus Zero",1,0,[["c","Cine","5/11/26"]]],
+["michael","Michael",1,0,[["s","HBO Max","18/12/26"]]],
+["spiderman","Spider-Man: Un nuevo día",1,0,[["s","HBO Max"],["r","Cine","3/12/26"]]],
+["verlo-todo","Puedes verlo todo",1,0,[["c","Cine","26/11/26"]]],
+["mouse","Mouse",0,1,[["n","Sin fecha en Argentina. EE. UU.: cines desde el 6/11"]]],
+["josephine","Josephine",0,1,[["n","Sin fecha en Argentina. EE. UU.: cines desde fines de noviembre"]]],
+["heumann","Ser Heumann",0,1,[["s","Apple TV+"]]],
+["boosters","I Love Boosters",0,1,[["n","Prime Video en Canadá y alquiler en EE. UU.; sin plataforma confirmada acá"]]],
+["cumbres","Cumbres borrascosas",0,1,[["s","HBO Max"]]],
+["exterminio","Exterminio: El templo de huesos",0,1,[["s","HBO Max"]]],
+["letras-robadas","Letras robadas",0,1,[["s","Prime Video"]]],
+["afinador","El afinador",0,1,[["a","Prime Video"]]],
+["furious","The Furious (Huo zhe yan)",0,1,[["n","Alquiler digital en EE. UU. y otros países; sin plataforma confirmada acá"]]],
+["cliff-booth","Las nuevas desventuras de Cliff Booth",0,1,[["c","Cine IMAX","26/11/26"],["s","Netflix","23/12/26"]]],
+["hoppers","Hoppers: Operación castor",0,1,[["s","Disney+"]]],
+["ovejas","Las ovejas detectives",0,1,[["s","Prime Video"]]]
+];
+const KEY="premios2027-vistas";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{if(!s)return null;const[d,m,y]=s.split("/").map(Number);return new Date(2000+y,m-1,d)};
+const t0=new Date();const today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const short=s=>{const[d,m,y]=s.split("/");return d+"/"+m+(Number(y)===today.getFullYear()-2000?"":"/"+y)};
+
+// estado de cada película: now (se puede ver ya), soon (todo es futuro), nd (sin info)
+const films=F.map(([id,t,gg,cc,w])=>{
+  let now=false,next=null;
+  const rows=w.map(([k,p,d])=>{
+    const dt=pd(d),past=!dt||dt<=today;
+    if(k==="d")return{cls:"later",tag:"Después",txt:p};
+    if(k==="e")return now=true,{cls:"now",tag:"Ya",txt:"Estrenada en cines"+(d?" el "+short(d):"")};
+    if(k==="n")return{cls:"later",tag:"Afuera",txt:p};
+    if(k==="a")return now=true,{cls:"now",tag:"Alquiler",txt:p};
+    if(k==="s"){if(past)return now=true,{cls:"now",tag:"Ya",txt:p};next=next&&next<dt?next:dt;return{cls:"soon",tag:short(d),txt:p}}
+    const what=k==="r"?"Re-estreno en cine":p==="Cine"?"Cine":p;
+    if(past)return now=true,{cls:"now",tag:"Desde "+short(d),txt:what};
+    next=next&&next<dt?next:dt;return{cls:"soon",tag:short(d),txt:"Estreno en "+what.toLowerCase().replace("cine imax","cine IMAX")};
+  });
+  const firstDate=w.map(x=>pd(x[2])).filter(Boolean).sort((a,b)=>a-b)[0]||null;
+  return{id,t,gg,cc,rows,st:now?"now":next?"soon":"nd",firstDate};
+});
+
+let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const isSeen=id=>!!(seen[id]&&seen[id].v);
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
+let remote=null; // función para guardar en la nube, si existe
+let filt="all";
+const $=id=>document.getElementById(id);
+
+function render(){
+  const q=$("q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const wh=$("where").value,aw=$("aw").value,so=$("sort").value;
+  let L=films.filter(f=>{
+    if(filt==="seen"&&!isSeen(f.id))return false;
+    if(filt==="todo"&&isSeen(f.id))return false;
+    if(wh!=="all"&&f.st!==wh)return false;
+    if(aw==="gg"&&!f.gg)return false;if(aw==="cc"&&!f.cc)return false;
+    if(q&&!f.t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q))return false;
+    return true;
+  });
+  const coll=new Intl.Collator("es");
+  if(so==="az")L.sort((a,b)=>coll.compare(a.t,b.t));
+  else if(so==="date")L.sort((a,b)=>(a.firstDate?a.firstDate.getTime():9e15)-(b.firstDate?b.firstDate.getTime():9e15)||coll.compare(a.t,b.t));
+  else L.sort((a,b)=>b.gg-a.gg||b.cc-a.cc);
+  $("list").innerHTML=L.map(f=>{
+    const s=isSeen(f.id);
+    const aws=(f.gg?`<span class="gg">Globos de Oro · ${f.gg} ${f.gg>1?"nominaciones":"nominación"}</span>`:"")+(f.cc?`<span>Critics Choice</span>`:"");
+    const wh=f.rows.length?`<ul class="wh">${f.rows.map(r=>`<li><i class="${r.cls}">${esc(r.tag)}</i><span>${esc(r.txt)}</span></li>`).join("")}</ul>`:`<p class="nd" style="margin:0">Sin dato de dónde verla</p>`;
+    return `<article class="tk${s?" seen":""}"><div class="bd"><h2>${esc(f.t)}</h2><div class="aw">${aws}</div>${wh}</div>
+<button class="chk" data-id="${f.id}" aria-pressed="${s}" aria-label="${s?"Vista":"Marcar como vista"}: ${esc(f.t)}"><svg viewBox="0 0 34 34"><rect class="bx" x="3" y="3" width="28" height="28" rx="6"/><path class="ck" d="M10 17.5l5 5 9-11"/></svg>${s?"Vista":"Vi"}</button></article>`;
+  }).join("");
+  $("empty").hidden=L.length>0;
+  $("info").textContent=L.length===films.length?`${films.length} películas`:`${L.length} de ${films.length} películas`;
+  const n=films.filter(f=>isSeen(f.id)).length;
+  $("nSeen").textContent=n;$("nOf").textContent=`vistas de ${films.length}`;
+  $("nNow").textContent=films.filter(f=>f.st==="now"&&!isSeen(f.id)).length;
+  $("frames").innerHTML=films.slice().sort((a,b)=>b.gg-a.gg||b.cc-a.cc).map(f=>`<button class="fr${isSeen(f.id)?" on":""}" data-id="${f.id}" title="${esc(f.t)}" aria-label="${esc(f.t)}${isSeen(f.id)?", vista":""}"></button>`).join("");
+}
+
+function toggle(id){
+  const v=!isSeen(id);seen[id]={v,t:Date.now()};saveLocal();render();
+  if(remote)remote(id,seen[id]);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".chk,.fr");
+  if(b){if(b.classList.contains("fr")){const el=document.querySelector(`.chk[data-id="${b.dataset.id}"]`);if(el){el.closest(".tk").scrollIntoView({behavior:"smooth",block:"center"});el.focus({preventScroll:true})}return}toggle(b.dataset.id);return}
+  const s=e.target.closest(".seg button");
+  if(s){filt=s.dataset.f;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===s));render()}
+});
+["q","where","aw","sort"].forEach(id=>$(id).addEventListener("input",render));
+
+// cuenta regresiva
+const gala=new Date(2027,0,10),days=Math.round((gala-today)/864e5);
+if(days>0){$("nDays").textContent=days}else if(days===0){$("nDays").textContent="Hoy";$("dLbl").textContent="son los Globos de Oro"}else{$("nDays").textContent="✓";$("dLbl").textContent="Globos de Oro entregados"}
+
+render();
+
+// sincronización entre dispositivos (si la página corre en claude.ai con sesión iniciada)
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!db||!user)return;
+    const uid=await user.id();if(!uid)return;
+    const col=db.collection("data/users/"+uid);
+    remote=(id,val)=>col.doc(id).set({v:val.v,t:val.t}).catch(()=>{$("sync").textContent="No se pudo sincronizar; la marca quedó guardada en este dispositivo."});
+    let first=true;
+    col.onSnapshot(snap=>{
+      let changed=false;
+      for(const d of snap.docs){const r=d.data();if(!r||typeof r.t!=="number")continue;
+        const l=seen[d.id];if(!l||r.t>l.t){seen[d.id]={v:!!r.v,t:r.t};changed=true}}
+      if(first&&!snap.metadata?.fromCache){first=false;
+        // subir lo que este dispositivo tiene más nuevo
+        const rem={};snap.docs.forEach(d=>rem[d.id]=d.data());
+        for(const id in seen){if(!rem[id]||rem[id].t<seen[id].t)remote(id,seen[id])}}
+      if(changed){saveLocal();render()}
+      $("sync").textContent="Tus marcas se guardan en este dispositivo y se sincronizan entre tu PC y tu celular.";
+    },()=>{});
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
